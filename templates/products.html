@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Products Dashboard — SQL Injection Demo</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <div class="dashboard-container fade-in">
+    <header class="top-bar">
+      <div class="brand">
+        <h1>🛒 Product Catalogue</h1>
+        <span class="user-info">Logged in as: <strong>{{ username }}</strong></span>
+      </div>
+      <a class="logout-btn" href="/logout">Logout</a>
+    </header>
+
+    <div class="success-banner">
+      <span>✅ Authentication successful. Data retrieval granted from the database.</span>
+    </div>
+
+    <div class="glass-card table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Product Name</th>
+            <th>Category</th>
+            <th>Price (Rs.)</th>
+            <th>Availability</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in products %}
+          <tr>
+            <td>{{ p["id"] }}</td>
+            <td style="font-weight: 500;">{{ p["name"] }}</td>
+            <td><span class="category-pill">{{ p["category"] }}</span></td>
+            <td class="price-tag">Rs. {{ p["price"] }}</td>
+            <td>
+              {% if p["in_stock"] %}
+                <span class="stock-indicator stock-yes">In Stock</span>
+              {% else %}
+                <span class="stock-indicator stock-no">Out of Stock</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</body>
+</html>

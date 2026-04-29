@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login — SQL Injection Demo</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="{{ 'secure' if secure_mode else 'vuln' }}">
+
+  <div class="login-container fade-in">
+    <div class="login-header">
+      <h1>SQL Injection Demo</h1>
+      <p>Web Security — Practical Demonstration</p>
+    </div>
+
+    <div class="glass-card">
+      <div style="text-align: center;">
+        {% if secure_mode %}
+          <div class="mode-badge secure">
+            <span class="mode-indicator"></span> Secure Version
+          </div>
+        {% else %}
+          <div class="mode-badge vuln">
+            <span class="mode-indicator"></span> Vulnerable Version
+          </div>
+        {% endif %}
+      </div>
+
+      {% if error %}
+        <div class="error-box">
+          ⚠️ {{ error }}
+        </div>
+      {% endif %}
+
+      <form method="POST">
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" name="username" placeholder="e.g. admin" autocomplete="off" />
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" name="password" placeholder="e.g. password123" />
+        </div>
+
+        {% if secure_mode %}
+          <button type="submit" class="btn btn-secure">Login (Secure)</button>
+        {% else %}
+          <button type="submit" class="btn btn-vuln">Login (Vulnerable)</button>
+        {% endif %}
+      </form>
+
+      {% if injected_query %}
+        <div class="terminal-box fade-in">
+          <div class="terminal-header">SQL Query Executed</div>
+          <div class="terminal-body">
+            <code>{{ injected_query }}</code>
+          </div>
+        </div>
+      {% endif %}
+
+      {% if not secure_mode %}
+        <div class="hint-box">
+          <h3>SQL Injection Example:</h3>
+          <p>Use username: <code>' OR '1'='1</code></p>
+          <p>Password: <code>any value</code></p>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="switch-link">
+      {% if secure_mode %}
+        Switch to → <a href="/">Vulnerable Version</a>
+      {% else %}
+        Switch to → <a href="/secure">Secure Version</a>
+      {% endif %}
+    </div>
+  </div>
+
+</body>
+</html>
